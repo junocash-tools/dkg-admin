@@ -212,7 +212,7 @@ fn init_rustls_crypto_provider() {
     //
     // dkg-admin uses tonic's rustls TLS stack; prefer ring for consistency with tls-ring.
     //
-    // rustls >= 0.23.46 deprecates the ring provider only because it lacks post-quantum key
+    // rustls >= 0.23.48 deprecates the ring provider only because it lacks post-quantum key
     // exchange. Keep it: switching the mTLS crypto backend is a separate decision.
     #[allow(deprecated)]
     let provider = rustls::crypto::ring::default_provider();
