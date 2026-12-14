@@ -9,8 +9,8 @@ age = "0.11.2"
 anyhow = "1.0.101"
 async-trait = "0.1.89"
 aws-config = "1.8.13"
-aws-sdk-kms = "1.99.0"
-aws-sdk-s3 = "1.122.0"
+aws-sdk-kms = { version = "1.99.0", default-features = false, features = ["default-https-client", "rt-tokio"] }
+aws-sdk-s3 = { version = "1.122.0", default-features = false, features = ["default-https-client", "http-1x", "rt-tokio", "sigv4a"] }
 base64 = "0.22.1"
 bech32 = "0.11.0"
 bytes = "1.11.1"
@@ -29,9 +29,9 @@ rand_chacha = "0.3.1"
 rand_core = "0.6.4"
 reddsa = { git = "https://github.com/ZcashFoundation/reddsa.git", rev = "155c1803cf4187ee4635377a9cf589a71ae5ebfa", features = ["frost"] }
 sapling = { package = "sapling-crypto", version = "0.7.0", default-features = false }
-rustls = { version = "0.23.36", default-features = false, features = ["ring"] }
+rustls = { version = "0.23.46", default-features = false, features = ["ring"] }
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.149"
+serde_json = "1.0.157"
 sha2 = "0.10.9"
 thiserror = "2.0.18"
 time = { version = "0.3.47", features = ["formatting", "serde"] }
