@@ -108,7 +108,19 @@ impl Exporter {
     ) -> Result<(), ExportError> {
         let aws_cfg = aws_config::load_defaults(aws_config::BehaviorVersion::latest()).await;
         let s3 = aws_sdk_s3::Client::new(&aws_cfg);
+        self.export_to_s3_with_client(&s3, artifacts, bucket, key, sse_kms_key_id)
+            .await
+    }
 
+    /// Same as [`Exporter::export_to_s3`], with a caller-supplied S3 client.
+    pub async fn export_to_s3_with_client(
+        &self,
+        s3: &aws_sdk_s3::Client,
+        artifacts: ExportArtifacts,
+        bucket: &str,
+        key: &str,
+        sse_kms_key_id: &str,
+    ) -> Result<(), ExportError> {
         s3.put_object()
             .bucket(bucket)
             .key(key)
