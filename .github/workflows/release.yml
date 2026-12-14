@@ -10,6 +10,8 @@ permissions:
 
 env:
   BIN_NAME: dkg-admin
+  # Always build the vendored AWS-LC; never adopt one found on the build host.
+  AWS_LC_SYS_USE_SYSTEM: "0"
 
 jobs:
   create-release:
@@ -90,16 +92,16 @@ jobs:
           mkdir -p dist
 
           if [ -n "${{ matrix.zig_target }}" ]; then
-            cargo zigbuild --release --target "${{ matrix.rust_target }}"
+            cargo zigbuild --release --locked --target "${{ matrix.rust_target }}"
             cp "target/${{ matrix.rust_target }}/release/${BIN_NAME}" "dist/${BIN_NAME}"
             file "dist/${BIN_NAME}" | grep -q "statically linked"
           elif [ -n "${{ matrix.rust_target }}" ]; then
             export MACOSX_DEPLOYMENT_TARGET=11.0
-            cargo build --release --target "${{ matrix.rust_target }}"
+            cargo build --release --locked --target "${{ matrix.rust_target }}"
             cp "target/${{ matrix.rust_target }}/release/${BIN_NAME}" "dist/${BIN_NAME}"
           else
             export MACOSX_DEPLOYMENT_TARGET=11.0
-            cargo build --release
+            cargo build --release --locked
             cp "target/release/${BIN_NAME}" "dist/${BIN_NAME}"
           fi
 

@@ -1,0 +1,3 @@
+[env]
+# Always build aws-lc-sys's vendored AWS-LC; never adopt one found on the build host.
+AWS_LC_SYS_USE_SYSTEM = "0"

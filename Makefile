@@ -2,7 +2,7 @@ BIN := bin/dkg-admin
 
 .PHONY: build
 build:
-	cargo build --release
+	cargo build --release --locked
 	mkdir -p bin
 	cp target/release/dkg-admin $(BIN)
 
